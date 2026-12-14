@@ -168,7 +168,7 @@ export default function DivisionCards({ onSelectDivisionForQuote }: DivisionCard
           const Icon = item.icon;
           return (
             <div key={item.id} className="division-showcase-panel active-panel">
-              <div className="showcase-grid">
+              <div className="showcase-grid tab-panel-animate">
                 {/* Visual Media Column */}
                 <div className="showcase-visual-col">
                   <div className="image-frame">

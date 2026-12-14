@@ -169,7 +169,7 @@ export default function ContactPage() {
                     <p className="text-secondary text-sm mb-4">
                       Thank you, {formData.name}. Our representative for {formData.division} will respond shortly.
                     </p>
-                    <div className="flex gap-3">
+                    <div className="flex gap-3 flex-wrap justify-center w-full">
                       <button
                         type="button"
                         className="whatsapp-quote-btn"

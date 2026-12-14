@@ -181,7 +181,10 @@ img {
 }
 
 .flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
 .items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.w-full { width: 100%; }
 .gap-2 { gap: 8px; }
 .gap-3 { gap: 12px; }
 .shrink-0 { flex-shrink: 0; }
@@ -977,6 +980,9 @@ img {
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-accent);
   padding: 20px;
+  max-height: calc(100dvh - 78px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   animation: slideDown 0.3s ease;
 }
 
@@ -1022,6 +1028,9 @@ img {
   margin-top: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .mobile-quote-btn {
@@ -1032,6 +1041,23 @@ img {
   color: #ffffff;
   font-weight: 700;
   text-align: center;
+  min-height: 44px;
+}
+
+.mobile-whatsapp-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #10b981;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 44px;
 }
 
 .mobile-contact-info {
@@ -2334,7 +2360,14 @@ img {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--brand-gold) 0%, transparent 100%);
+  background: linear-gradient(90deg, var(--brand-gold) 0%, #38bdf8 60%, transparent 100%);
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-card:hover .timeline-card-accent {
+  transform: scaleX(1);
 }
 
 /* Subsidiaries Banner */
@@ -2495,13 +2528,29 @@ img {
 
 .faq-chevron {
   color: var(--text-muted);
-  transition: transform 0.3s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
   flex-shrink: 0;
 }
 
 .faq-chevron.rotated {
   transform: rotate(180deg);
   color: var(--brand-gold);
+}
+
+.faq-answer-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.faq-answer-collapse.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
 }
 
 .faq-answer-panel {
@@ -2523,7 +2572,7 @@ img {
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(10px);
-  z-index: 100;
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3092,13 +3141,20 @@ img {
    RESPONSIVE BREAKPOINTS
    ======================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1140px) {
   .desktop-nav {
     display: none;
   }
   .mobile-hamburger {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
   }
+}
+
+@media (max-width: 1024px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
@@ -3129,13 +3185,20 @@ img {
   }
   .mobile-hamburger {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
   }
   .utility-content {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
   }
   .utility-left {
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
   }
   .utility-right {
     display: flex;
@@ -3156,5 +3219,715 @@ img {
   }
   .cosmetics-features-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Compact Top Utility & Celestial Bar */
+  .top-utility-bar {
+    font-size: 12px;
+  }
+  .utility-divider {
+    display: none;
+  }
+  .utility-left {
+    justify-content: center;
+    text-align: center;
+  }
+  .utility-hotline {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .celestial-controller-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .celestial-pill-bar {
+    max-width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px 8px;
+  }
+  .celestial-pill-bar .time-indicator {
+    padding: 3px 8px 3px 4px;
+    font-size: 11.5px;
+  }
+  .celestial-pill-bar .phase-badge,
+  .celestial-pill-bar .btn-label {
+    display: none;
+  }
+  .phase-btn,
+  .slider-toggle-btn {
+    padding: 6px 8px;
+    min-height: 32px;
+  }
+  .celestial-slider-drawer {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(340px, calc(100vw - 32px));
+    padding: 14px;
+  }
+
+  /* Compact Sticky Header */
+  .header-container {
+    height: 64px;
+    gap: 8px;
+  }
+  .brand-official-logo {
+    height: 30px;
+    max-width: 165px;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .whatsapp-btn {
+    padding: 8px;
+    min-width: 36px;
+    min-height: 36px;
+    justify-content: center;
+  }
+  .whatsapp-btn .wa-text {
+    display: none;
+  }
+  .quote-btn {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .mobile-menu-drawer {
+    max-height: calc(100dvh - 64px);
+    padding: 16px;
+  }
+
+  /* Hero & Celestial Arc */
+  .hero-section {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+  .hero-sky-celestial-track-container {
+    height: 240px;
+  }
+  .celestial-sun-sphere,
+  .celestial-moon-sphere {
+    width: 46px;
+    height: 46px;
+  }
+  .celestial-orbiting-tooltip {
+    bottom: -28px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
+  .hero-pill-badge {
+    padding: 6px 12px;
+  }
+  .badge-text {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .hero-description {
+    margin-bottom: 20px;
+  }
+  .hero-cta-group {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .mini-pillar-card {
+    padding: 12px;
+  }
+  .hero-stats-bar {
+    padding: 16px;
+    gap: 14px;
+  }
+  .stat-number {
+    font-size: 26px;
+  }
+
+  /* Section Spacing & Card Wrappers */
+  .cosmetics-section,
+  .pharma-section,
+  .divisions-section,
+  .calculator-section,
+  .legacy-section,
+  .faq-section {
+    padding: 48px 0;
+  }
+  .section-head {
+    margin-bottom: 28px;
+  }
+  .section-subtitle {
+    font-size: 14.5px;
+  }
+  .cosmetics-card-wrapper,
+  .division-showcase-panel,
+  .calculator-box,
+  .subsidiaries-banner,
+  .pharma-pillar-card,
+  .sidebar-card {
+    padding: 20px 16px;
+  }
+  .pharma-banner-content {
+    padding: 20px 16px;
+  }
+  .cosmetics-grid,
+  .showcase-grid,
+  .calc-body-grid {
+    gap: 22px;
+  }
+  .cosmetics-hero-img,
+  .showcase-img,
+  .pharma-banner-img {
+    height: 220px;
+  }
+  .image-overlay-card {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 8px 12px;
+    font-size: 11px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* 2x2 Tab Grid for Divisions & Calculator */
+  .division-tab-nav,
+  .calc-tab-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .div-tab-btn,
+  .calc-tab-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 10px;
+    font-size: 12.5px;
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .calc-result-card {
+    padding: 18px 16px;
+  }
+  .result-metric {
+    font-size: 32px;
+  }
+
+  /* Timeline & Subsidiaries (prevent minmax(320px) overflow) */
+  .timeline-grid,
+  .subsidiaries-cards {
+    grid-template-columns: 1fr;
+  }
+  .timeline-grid {
+    margin-bottom: 36px;
+  }
+  .timeline-card {
+    padding: 20px 16px;
+  }
+
+  /* FAQ Accordion */
+  .faq-question-btn {
+    padding: 15px 16px;
+  }
+  .faq-question-text {
+    font-size: 14.5px;
+  }
+  .faq-answer-panel {
+    padding: 0 16px 16px 16px;
+  }
+  .faq-answer-text {
+    font-size: 13.5px;
+  }
+
+  /* Modal & Inputs (prevent iOS zoom) */
+  .modal-backdrop {
+    padding: 12px;
+  }
+  .modal-content {
+    padding: 22px 16px;
+  }
+  .modal-title {
+    font-size: 20px;
+  }
+  .modal-close-btn {
+    top: 12px;
+    right: 12px;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+  }
+
+  /* Prevent long words/emails overflowing narrow phones */
+  .hero-title,
+  .subpage-title,
+  .showcase-h3,
+  .cosmetics-main-title,
+  .section-main-title {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .sub-contacts,
+  .contact-details-list li,
+  .rich-content-block p {
+    overflow-wrap: anywhere;
+  }
+  .subpage-title {
+    font-size: clamp(24px, 6.5vw, 34px);
+  }
+  .cosmetics-floating-badge {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    justify-content: center;
+    font-size: 11.5px;
+    padding: 6px 12px;
+  }
+  .pharma-card-header {
+    gap: 12px;
+  }
+  .pharma-pillar-title {
+    font-size: 18px;
+  }
+
+  /* Subpages & Responsive Specs Table */
+  .subpage-hero {
+    padding: 40px 0 32px 0;
+  }
+  .subpage-lead {
+    font-size: 15px;
+  }
+  .subpage-body {
+    padding: 36px 0;
+  }
+  .subpage-grid-2col {
+    gap: 24px;
+  }
+  .specs-table thead {
+    display: none;
+  }
+  .specs-table,
+  .specs-table tbody,
+  .specs-table tr,
+  .specs-table td {
+    display: block;
+    width: 100%;
+  }
+  .specs-table tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .specs-table tr:last-child {
+    border-bottom: none;
+  }
+  .specs-table td {
+    padding: 2px 0;
+    border-bottom: none;
+    font-size: 13.5px;
+  }
+
+  /* Footer */
+  .main-footer {
+    margin-top: 36px;
+  }
+  .footer-cta-banner {
+    padding: 28px 0;
+  }
+  .cta-banner-text h3 {
+    font-size: 19px;
+  }
+  .footer-main-content {
+    padding: 40px 16px 24px 16px;
+  }
+  .footer-grid {
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+  .footer-bottom-row {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-official-logo {
+    max-width: 145px;
+    height: 28px;
+  }
+  .header-actions .quote-btn {
+    display: none;
+  }
+  .hero-primary-btn,
+  .hero-secondary-btn,
+  .hero-cosmetics-highlight-btn,
+  .cosmetics-visit-store-btn,
+  .cosmetics-inquire-btn,
+  .pharma-call-btn,
+  .pharma-details-btn,
+  .showcase-quote-btn,
+  .showcase-details-btn,
+  .submit-quote-btn,
+  .whatsapp-quote-btn,
+  .banner-phone-btn,
+  .banner-wa-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .cosmetics-cta-wrapper,
+  .showcase-cta-group,
+  .modal-actions,
+  .cta-banner-btns {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .celestial-pill-bar {
+    gap: 2px;
+    padding: 3px 6px;
+  }
+  .celestial-pill-bar .time-indicator {
+    padding: 2px 6px 2px 4px;
+    font-size: 11px;
+  }
+  .phase-btn,
+  .slider-toggle-btn {
+    padding: 5px 6px;
+  }
+  .specs-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .radio-pill {
+    flex: 1 1 100%;
+    text-align: center;
+    min-height: 42px;
+  }
+  .slider-header-wrap {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .res-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .res-row strong {
+    text-align: left;
+  }
+  .sub-card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 16px;
+  }
+  .div-tab-btn .tab-btn-badge {
+    font-size: 10px;
+  }
+}
+
+/* ========================================================
+   UI/UX MOTION SYSTEM, SCROLL REVEALS & MICRO-INTERACTIONS
+   ======================================================== */
+
+/* Top Reading / Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 2100;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--brand-gold) 0%, #38bdf8 55%, #10b981 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  transition: transform 0.08s linear;
+}
+
+/* Route Transition */
+.page-enter {
+  animation: pageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Progressive Scroll-Reveal */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+/* Hero Staggered Entrance Choreography */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-anim-badge {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+.hero-anim-title {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+.hero-anim-desc {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+.hero-anim-cta {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+.hero-anim-stats {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.hero-anim-pillars .mini-pillar-card {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-anim-pillars .mini-pillar-card:nth-child(1) { animation-delay: 0.32s; }
+.hero-anim-pillars .mini-pillar-card:nth-child(2) { animation-delay: 0.37s; }
+.hero-anim-pillars .mini-pillar-card:nth-child(3) { animation-delay: 0.42s; }
+.hero-anim-pillars .mini-pillar-card:nth-child(4) { animation-delay: 0.47s; }
+.hero-anim-pillars .mini-pillar-card:nth-child(5) { animation-delay: 0.52s; }
+.hero-anim-pillars .mini-pillar-card:nth-child(6) { animation-delay: 0.57s; }
+
+/* Subtle Ambient Hero Ken Burns Drift */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.075);
+  }
+}
+
+.hero-bg-image {
+  animation: heroKenBurns 24s ease-in-out infinite alternate;
+}
+
+/* Tab Panel & Metric Transitions */
+@keyframes tabPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tab-panel-animate {
+  animation: tabPanelEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tab-panel-animate .spec-tile {
+  animation: heroFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tab-panel-animate .spec-tile:nth-child(1) { animation-delay: 0.04s; }
+.tab-panel-animate .spec-tile:nth-child(2) { animation-delay: 0.09s; }
+.tab-panel-animate .spec-tile:nth-child(3) { animation-delay: 0.14s; }
+.tab-panel-animate .spec-tile:nth-child(4) { animation-delay: 0.19s; }
+
+@keyframes metricPop {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  65% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.metric-pop {
+  animation: metricPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Mobile Drawer Stagger */
+@keyframes mobileItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mobile-menu-drawer .mobile-nav-list li {
+  animation: mobileItemIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mobile-menu-drawer .mobile-nav-list li:nth-child(1) { animation-delay: 0.02s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(2) { animation-delay: 0.04s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(3) { animation-delay: 0.06s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(4) { animation-delay: 0.08s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(5) { animation-delay: 0.10s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(6) { animation-delay: 0.12s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(7) { animation-delay: 0.14s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(8) { animation-delay: 0.16s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(9) { animation-delay: 0.18s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(10) { animation-delay: 0.20s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(11) { animation-delay: 0.22s; }
+.mobile-menu-drawer .mobile-nav-list li:nth-child(12) { animation-delay: 0.24s; }
+
+/* Tactile Micro-Interactions & Icon Nudges */
+.hero-primary-btn,
+.cosmetics-visit-store-btn,
+.calc-quote-action-btn,
+.showcase-quote-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-primary-btn::after,
+.cosmetics-visit-store-btn::after,
+.calc-quote-action-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hero-primary-btn:hover::after,
+.cosmetics-visit-store-btn:hover::after,
+.calc-quote-action-btn:hover::after {
+  left: 140%;
+}
+
+.hero-primary-btn svg,
+.quote-btn svg,
+.calc-quote-action-btn svg,
+.showcase-quote-btn svg,
+.pharma-details-btn svg,
+.cosmetics-visit-store-btn svg:last-child {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-primary-btn:hover svg,
+.quote-btn:hover svg,
+.calc-quote-action-btn:hover svg,
+.showcase-quote-btn:hover svg,
+.pharma-details-btn:hover svg,
+.cosmetics-visit-store-btn:hover svg:last-child {
+  transform: translateX(4px);
+}
+
+.mini-icon-box {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini-pillar-card:hover .mini-icon-box {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.stat-item {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+}
+
+.hero-primary-btn:active,
+.hero-secondary-btn:active,
+.hero-cosmetics-highlight-btn:active,
+.quote-btn:active,
+.div-tab-btn:active,
+.calc-tab-btn:active,
+.radio-pill:active,
+.calc-quote-action-btn:active,
+.showcase-quote-btn:active,
+.showcase-details-btn:active,
+.cosmetics-visit-store-btn:active,
+.cosmetics-inquire-btn:active,
+.mobile-quote-btn:active,
+.mobile-whatsapp-btn:active {
+  transform: scale(0.97);
+}
+
+/* Modal Success Checkmark Spring Pop */
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.modal-success-card .success-icon-wrap {
+  animation: checkPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessibility: Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
   }
 }

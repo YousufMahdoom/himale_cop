@@ -65,11 +65,13 @@ export default function FaqSection() {
                   />
                 </button>
 
-                {isOpen && (
-                  <div className="faq-answer-panel">
-                    <p className="faq-answer-text">{faq.a}</p>
+                <div className={`faq-answer-collapse ${isOpen ? "open" : ""}`}>
+                  <div className="faq-answer-inner">
+                    <div className="faq-answer-panel">
+                      <p className="faq-answer-text">{faq.a}</p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

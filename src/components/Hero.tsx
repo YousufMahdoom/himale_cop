@@ -109,7 +109,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
 
       <div className="container hero-container">
         {/* Top Floating Badge */}
-        <div className="hero-badge-wrap">
+        <div className="hero-badge-wrap hero-anim-badge">
           <div className="hero-pill-badge">
             <Sparkles size={14} className="badge-sparkle-icon" />
             <span className="badge-text">
@@ -120,7 +120,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         </div>
 
         {/* Main Headline */}
-        <h1 className="hero-title">
+        <h1 className="hero-title hero-anim-title">
           Engineering Resilient Solutions in{" "}
           <span className="title-gradient-accent">
             Power, Cold Chain, Cool Rooms & Healthcare
@@ -128,7 +128,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         </h1>
 
         {/* Subtitle with legacy details */}
-        <p className="hero-description">
+        <p className="hero-description hero-anim-desc">
           From North Western Province origins in Kurunegala to nationwide industrial & retail expansion. 
           Himale Group delivers high-capacity backup generators, advanced solar water heaters, 
           refrigerated freezer trucks, modular walk-in cool rooms, wholesale pharmaceutical distribution, 
@@ -136,7 +136,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         </p>
 
         {/* Action Buttons */}
-        <div className="hero-cta-group">
+        <div className="hero-cta-group hero-anim-cta">
           <button
             type="button"
             className="hero-primary-btn"
@@ -165,7 +165,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         </div>
 
         {/* 6 Flagship Service Mini-Cards */}
-        <div className="hero-mini-pillars">
+        <div className="hero-mini-pillars hero-anim-pillars">
           <Link href="/power-solutions" className="mini-pillar-card">
             <div className="mini-icon-box power-accent">
               <Zap size={20} />
@@ -233,7 +233,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         </div>
 
         {/* Live Metrics Ribbon */}
-        <div className="hero-stats-bar">
+        <div className="hero-stats-bar hero-anim-stats">
           <div className="stat-item">
             <span className="stat-number">12+</span>
             <span className="stat-label">Years of Proven Industry Track Record</span>

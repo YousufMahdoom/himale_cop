@@ -406,6 +406,16 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                 >
                   Request Industrial Quote
                 </button>
+                <a
+                  href="https://wa.me/94772956297?text=Hello%20Himale%20Group,%20I%20would%20like%20to%20inquire%20about%20your%20services."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mobile-whatsapp-btn"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <Send size={15} />
+                  <span>Chat on WhatsApp</span>
+                </a>
                 <div className="mobile-contact-info">
                   <p>📍 #53 Parakumba Street, Kurunegala</p>
                   <p>📞 +94 37 222 5495 / +94 77 295 6297</p>

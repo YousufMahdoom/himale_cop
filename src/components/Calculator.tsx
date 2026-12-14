@@ -143,7 +143,7 @@ export default function Calculator({ onQuoteFromEstimate }: CalculatorProps) {
             {/* Input Form Column */}
             <div className="calc-input-col">
               {activeTab === "generator" && (
-                <div className="calc-form-group">
+                <div key="form-generator" className="calc-form-group tab-panel-animate">
                   <h3 className="calc-form-title">Estimate Generator Requirements</h3>
                   
                   <label className="input-field-label">Facility Category</label>
@@ -188,7 +188,7 @@ export default function Calculator({ onQuoteFromEstimate }: CalculatorProps) {
               )}
 
               {activeTab === "solar" && (
-                <div className="calc-form-group">
+                <div key="form-solar" className="calc-form-group tab-panel-animate">
                   <h3 className="calc-form-title">Solar Hot Water Sizing</h3>
                   
                   <label className="input-field-label">Application Type</label>
@@ -233,7 +233,7 @@ export default function Calculator({ onQuoteFromEstimate }: CalculatorProps) {
               )}
 
               {activeTab === "truck" && (
-                <div className="calc-form-group">
+                <div key="form-truck" className="calc-form-group tab-panel-animate">
                   <h3 className="calc-form-title">Book Himale Cold Cargo Fleet</h3>
                   
                   <label className="input-field-label">Cold Cargo Category</label>
@@ -276,7 +276,7 @@ export default function Calculator({ onQuoteFromEstimate }: CalculatorProps) {
               )}
 
               {activeTab === "coolroom" && (
-                <div className="calc-form-group">
+                <div key="form-coolroom" className="calc-form-group tab-panel-animate">
                   <h3 className="calc-form-title">Cool Room Sizing &amp; Cold Storage</h3>
 
                   <label className="input-field-label">Temperature Classification</label>
@@ -327,9 +327,11 @@ export default function Calculator({ onQuoteFromEstimate }: CalculatorProps) {
                 <span className="result-eyebrow">Engineering Recommendation</span>
 
                 {activeTab === "generator" && (
-                  <div className="result-content-body">
+                  <div key="res-generator" className="result-content-body tab-panel-animate">
                     <div className="primary-result-stat">
-                      <span className="result-metric">{calculatedGenKVA} kVA</span>
+                      <span key={calculatedGenKVA} className="result-metric metric-pop">
+                        {calculatedGenKVA} kVA
+                      </span>
                       <span className="result-subtext">Optimal Prime/Standby Rating</span>
                     </div>
 
@@ -368,9 +370,11 @@ export default function Calculator({ onQuoteFromEstimate }: CalculatorProps) {
                 )}
 
                 {activeTab === "solar" && (
-                  <div className="result-content-body">
+                  <div key="res-solar" className="result-content-body tab-panel-animate">
                     <div className="primary-result-stat">
-                      <span className="result-metric">{solarCapacityLiters} Liters</span>
+                      <span key={solarCapacityLiters} className="result-metric metric-pop">
+                        {solarCapacityLiters} Liters
+                      </span>
                       <span className="result-subtext">{solarTubes} Evacuated Vacuum Tubes</span>
                     </div>
 
@@ -411,9 +415,11 @@ export default function Calculator({ onQuoteFromEstimate }: CalculatorProps) {
                 )}
 
                 {activeTab === "truck" && (
-                  <div className="result-content-body">
+                  <div key="res-truck" className="result-content-body tab-panel-animate">
                     <div className="primary-result-stat">
-                      <span className="result-metric">{truckPayload.toUpperCase()}</span>
+                      <span key={truckPayload} className="result-metric metric-pop">
+                        {truckPayload.toUpperCase()}
+                      </span>
                       <span className="result-subtext">{truckTemp} Operating Range</span>
                     </div>
 
@@ -452,9 +458,11 @@ export default function Calculator({ onQuoteFromEstimate }: CalculatorProps) {
                 )}
 
                 {activeTab === "coolroom" && (
-                  <div className="result-content-body">
+                  <div key="res-coolroom" className="result-content-body tab-panel-animate">
                     <div className="primary-result-stat">
-                      <span className="result-metric">{coolRoomVolume} m³</span>
+                      <span key={`${coolRoomType}-${coolRoomVolume}`} className="result-metric metric-pop">
+                        {coolRoomVolume} m³
+                      </span>
                       <span className="result-subtext">
                         {coolRoomTempRange} • ~{estimatedCoolRoomKW} kW Cooling Load
                       </span>
