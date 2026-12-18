@@ -11,15 +11,11 @@ import {
   Truck,
   ThermometerSnowflake,
   ArrowRight,
+  ArrowUpRight,
   Calculator,
-  ShieldCheck,
-  CheckCircle2,
   Sparkles,
   ExternalLink,
   Pill,
-  Moon,
-  Sunrise,
-  Sunset,
 } from "lucide-react";
 
 interface HeroProps {
@@ -27,22 +23,26 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenQuoteModal }: HeroProps) {
-  const { phase, timeString, isSunVisible, sunMoonProgress, setPhaseManually, hour } = useTheme();
+  const { phase, timeString, isSunVisible, sunMoonProgress, setPhaseManually } = useTheme();
 
   // Celestial horizontal and vertical arc calculations
-  // Matches the user's drawn curve across the top of the hero
   // x: 6% (left horizon) -> 50% (zenith) -> 94% (right horizon)
   const xPercent = 6 + sunMoonProgress * 88;
   // y: 76% (near horizon) -> 8% (zenith peak at midday / midnight)
   const yPercent = 76 - 68 * Math.sin(sunMoonProgress * Math.PI);
 
-
-  // Cycle to next phase when clicking celestial body
   const handleCyclePhase = () => {
     if (phase === "dawn") setPhaseManually("day");
     else if (phase === "day") setPhaseManually("dusk");
     else if (phase === "dusk") setPhaseManually("night");
     else setPhaseManually("dawn");
+  };
+
+  const handleOrbKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleCyclePhase();
+    }
   };
 
   return (
@@ -59,14 +59,25 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         />
         <div className={`hero-lighting-overlay overlay-${phase}`} />
         <div className="hero-mesh-gradient" />
+        <div className="hero-blueprint-grid" aria-hidden="true" />
       </div>
 
-      {/* ========================================================
-          INVISIBLE CELESTIAL SKY ARC (NATURAL SUN & MOON GLIDE)
-          Travels smoothly along the invisible curved trajectory
-         ======================================================== */}
+      {/* Celestial Sky Arc (Interactive Sun & Moon Glide) */}
       <div className="hero-sky-celestial-track-container" aria-label="Celestial Sky Arc">
-        {/* THE TRAVELING CELESTIAL BODY (SUN OR MOON) ALONG THE INVISIBLE CURVE */}
+        <svg
+          className="celestial-arc-svg"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M 6 76 Q 50 -10 94 76"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.35"
+            strokeDasharray="1.5 2"
+          />
+        </svg>
         <div
           className={`moving-celestial-traveler ${isSunVisible ? "is-sun" : "is-moon"}`}
           style={{
@@ -74,21 +85,19 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
             top: `${yPercent}%`,
           }}
           onClick={handleCyclePhase}
+          onKeyDown={handleOrbKeyDown}
           title="Click to cycle atmospheric time (Dawn → Day → Dusk → Night)"
+          aria-label={`Current atmosphere: ${phase} at ${timeString}. Activate to cycle time of day.`}
           role="button"
           tabIndex={0}
         >
           {isSunVisible ? (
-            /* GLOWING NATURAL SUN */
             <div className={`celestial-sun-sphere sun-phase-${phase}`}>
               <div className="sun-inner-core" />
               <div className="sun-middle-corona" />
               <div className="sun-outer-flare" />
-              <div className="sun-light-rays" />
-              <div className="sun-lens-burst" />
             </div>
           ) : (
-            /* GLOWING NATURAL MOON */
             <div className="celestial-moon-sphere">
               <div className="moon-lunar-core">
                 <div className="lunar-crater cr-1" />
@@ -96,14 +105,17 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 <div className="lunar-crater cr-3" />
               </div>
               <div className="moon-ambient-halo" />
-              <div className="moon-starlight-glow" />
 
-              {/* Orbiting Starlight Particles */}
               <div className="orbiting-star st-1">✦</div>
               <div className="orbiting-star st-2">★</div>
               <div className="orbiting-star st-3">✦</div>
             </div>
           )}
+
+          <span className={`celestial-orbiting-tooltip ${isSunVisible ? "" : "moon-tooltip"}`}>
+            <span className="tooltip-title">{phase.toUpperCase()}</span>
+            <span className="tooltip-time">{timeString}</span>
+          </span>
         </div>
       </div>
 
@@ -113,7 +125,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
           <div className="hero-pill-badge">
             <Sparkles size={14} className="badge-sparkle-icon" />
             <span className="badge-text">
-              Trusted Partner of Sri Lankan Industry, Logistics & Healthcare Since 2012
+              Trusted Partner of Sri Lankan Industry, Logistics &amp; Healthcare Since 2012
             </span>
             <span className="badge-status-dot" />
           </div>
@@ -123,15 +135,15 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         <h1 className="hero-title hero-anim-title">
           Engineering Resilient Solutions in{" "}
           <span className="title-gradient-accent">
-            Power, Cold Chain, Cool Rooms & Healthcare
+            Power, Cold Chain, Cool Rooms &amp; Healthcare
           </span>
         </h1>
 
-        {/* Subtitle with legacy details */}
+        {/* Subtitle */}
         <p className="hero-description hero-anim-desc">
-          From North Western Province origins in Kurunegala to nationwide industrial & retail expansion. 
-          Himale Group delivers high-capacity backup generators, advanced solar water heaters, 
-          refrigerated freezer trucks, modular walk-in cool rooms, wholesale pharmaceutical distribution, 
+          From North Western Province origins in Kurunegala to nationwide industrial &amp; retail expansion.
+          Himale Group delivers high-capacity backup generators, advanced solar water heaters,
+          refrigerated freezer trucks, modular walk-in cool rooms, wholesale pharmaceutical distribution,
           and luxury cosmetics.
         </p>
 
@@ -166,17 +178,18 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
 
         {/* 6 Flagship Service Mini-Cards */}
         <div className="hero-mini-pillars hero-anim-pillars">
-          <Link href="/power-solutions" className="mini-pillar-card">
+          <Link href="/power-solutions" className="mini-pillar-card accent-power">
             <div className="mini-icon-box power-accent">
               <Zap size={20} />
             </div>
             <div className="mini-content">
               <h4>Power Solutions</h4>
-              <p>10kVA - 2500kVA Generators</p>
+              <p>5kVA – 4375kVA Welland &amp; LEEGA</p>
             </div>
+            <ArrowUpRight size={14} className="mini-pillar-arrow" aria-hidden="true" />
           </Link>
 
-          <Link href="/solar-water-heater" className="mini-pillar-card">
+          <Link href="/solar-water-heater" className="mini-pillar-card accent-solar">
             <div className="mini-icon-box solar-accent">
               <Sun size={20} />
             </div>
@@ -184,9 +197,10 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
               <h4>Solar Water Heating</h4>
               <p>Evacuated Tube Tech (Est. 2012)</p>
             </div>
+            <ArrowUpRight size={14} className="mini-pillar-arrow" aria-hidden="true" />
           </Link>
 
-          <Link href="/freezer-truck" className="mini-pillar-card">
+          <Link href="/freezer-truck" className="mini-pillar-card accent-truck">
             <div className="mini-icon-box truck-accent">
               <Truck size={20} />
             </div>
@@ -194,41 +208,45 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
               <h4>Cold Cargo Fleet</h4>
               <p>-20°C Himale-Owned Trucks</p>
             </div>
+            <ArrowUpRight size={14} className="mini-pillar-arrow" aria-hidden="true" />
           </Link>
 
-          <Link href="/cool-rooms" className="mini-pillar-card">
+          <Link href="/cool-rooms" className="mini-pillar-card accent-coolroom">
             <div className="mini-icon-box coolroom-accent">
               <ThermometerSnowflake size={20} />
             </div>
             <div className="mini-content">
               <h4>Cool Rooms</h4>
-              <p>Walk-In Chiller & Freezer Storage</p>
+              <p>Walk-In Chiller &amp; Freezer Storage</p>
             </div>
+            <ArrowUpRight size={14} className="mini-pillar-arrow" aria-hidden="true" />
           </Link>
 
-          <Link href="/pharmaceuticals" className="mini-pillar-card">
+          <Link href="/pharmaceuticals" className="mini-pillar-card accent-pharma">
             <div className="mini-icon-box pharma-accent">
               <Pill size={20} />
             </div>
             <div className="mini-content">
               <h4>Pharmaceuticals</h4>
-              <p>Retail & Wholesale Supply</p>
+              <p>Retail &amp; Wholesale Supply</p>
             </div>
+            <ArrowUpRight size={14} className="mini-pillar-arrow" aria-hidden="true" />
           </Link>
 
           <a
             href="https://himale.lk"
             target="_blank"
             rel="noopener noreferrer"
-            className="mini-pillar-card cosmetics-border-accent"
+            className="mini-pillar-card accent-cosmetics cosmetics-border-accent"
           >
             <div className="mini-icon-box cosmetics-accent">
               <Sparkles size={20} />
             </div>
             <div className="mini-content">
               <h4>Himale Cosmetics</h4>
-              <p>Visit himale.lk Store ↗</p>
+              <p>Visit himale.lk Store</p>
             </div>
+            <ExternalLink size={14} className="mini-pillar-arrow" aria-hidden="true" />
           </a>
         </div>
 
@@ -241,7 +259,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
           <div className="stat-divider" />
           <div className="stat-item">
             <span className="stat-number">1,500+</span>
-            <span className="stat-label">Industrial & Domestic Installations</span>
+            <span className="stat-label">Industrial &amp; Domestic Installations</span>
           </div>
           <div className="stat-divider" />
           <div className="stat-item">
@@ -251,7 +269,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
           <div className="stat-divider" />
           <div className="stat-item">
             <span className="stat-number">24/7</span>
-            <span className="stat-label">On-Call Technical & Breakdown Support</span>
+            <span className="stat-label">On-Call Technical &amp; Breakdown Support</span>
           </div>
         </div>
       </div>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { assetPath } from "@/lib/assetPath";
-import { Truck, CheckCircle2, ArrowRight, ThermometerSnowflake, ShieldCheck, Gauge } from "lucide-react";
+import { Truck, CheckCircle2 } from "lucide-react";
+import SubpageBreadcrumb from "@/components/SubpageBreadcrumb";
+import DivisionSidebar from "@/components/DivisionSidebar";
 
 export const metadata: Metadata = {
   title: "Freezer Truck & Cold Chain Logistics Sri Lanka | Himale Group",
@@ -22,12 +23,18 @@ export default function FreezerTruckPage() {
     <article className="subpage-wrapper">
       <section className="subpage-hero">
         <div className="container">
+          <SubpageBreadcrumb
+            items={[
+              { label: "Industrial Divisions", href: "/#divisions" },
+              { label: "Freezer Cargo Fleet" },
+            ]}
+          />
           <div className="subpage-eyebrow">
             <Truck size={16} />
             <span>Cold Chain Logistics Division • Established 2014</span>
           </div>
           <h1 className="subpage-title">
-            Freezer Truck & Temperature-Controlled Transport
+            Freezer Truck &amp; Temperature-Controlled Transport
           </h1>
           <p className="subpage-lead">
             The group’s second multi-dimensional business approach began in 2014 in North Western
@@ -100,7 +107,7 @@ export default function FreezerTruckPage() {
                     <td>Direct Vehicle Engine Driven (Vehicle PTO) + Standby 380V/220V Electric Plug-in</td>
                   </tr>
                   <tr>
-                    <td><strong>Monitoring & Controls</strong></td>
+                    <td><strong>Monitoring &amp; Controls</strong></td>
                     <td>In-Cab Microprocessor Display with Real-Time USB Temperature Logging</td>
                   </tr>
                 </tbody>
@@ -131,32 +138,14 @@ export default function FreezerTruckPage() {
               </ul>
             </div>
 
-            <aside className="sidebar-card">
-              <h4>Book Himale Cold Chain Fleet</h4>
-              <p className="text-secondary text-sm">
-                Discuss your cargo payload, temperature range, and delivery route with our logistics dispatch team. All transport is performed using Himale’s own fleet.
-              </p>
-
-              <div className="sub-contacts">
-                <p>📞 <strong>Hotline:</strong> +94 37 222 5495</p>
-                <p>📱 <strong>Mobile:</strong> +94 77 295 6297</p>
-                <p>✉️ <strong>Email:</strong> sales@himaletrade.com</p>
-              </div>
-
-              <a
-                href="https://wa.me/94772956297?text=Hello%20Himale%20Group,%20I%20would%20like%20to%20inquire%20about%20Freezer%20Trucks%20and%20Refrigerated%20Bodies."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="calc-quote-action-btn"
-              >
-                <span>WhatsApp Fleet Specialist</span>
-                <ArrowRight size={15} />
-              </a>
-
-              <Link href="/contact" className="showcase-details-btn text-center">
-                <span>Contact Engineering Team</span>
-              </Link>
-            </aside>
+            <DivisionSidebar
+              title="Book Himale Cold Chain Fleet"
+              description="Discuss your cargo payload, temperature range, and delivery route with our logistics dispatch team. All transport is performed using Himale’s own fleet."
+              quoteDivision="Freezer Truck"
+              whatsappText="Hello Himale Group, I would like to inquire about Freezer Trucks and Cold Chain Logistics."
+              whatsappLabel="WhatsApp Fleet Specialist"
+              secondaryLabel="Contact Engineering Team"
+            />
           </div>
         </div>
       </section>

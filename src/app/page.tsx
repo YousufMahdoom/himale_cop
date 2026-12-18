@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Hero from "@/components/Hero";
 import DivisionCards from "@/components/DivisionCards";
 import CosmeticsSection from "@/components/CosmeticsSection";
@@ -8,38 +8,39 @@ import PharmaSection from "@/components/PharmaSection";
 import Calculator from "@/components/Calculator";
 import LegacyTimeline from "@/components/LegacyTimeline";
 import FaqSection from "@/components/FaqSection";
-import QuoteModal from "@/components/QuoteModal";
+import { useQuote } from "@/context/QuoteContext";
 
 export default function HomePage() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedDivision, setSelectedDivision] = useState("Power Solutions");
-
-  const handleOpenQuote = (division = "Power Solutions") => {
-    setSelectedDivision(division);
-    setModalOpen(true);
-  };
+  const { openQuoteModal } = useQuote();
 
   return (
     <>
-      {/* Dynamic Celestial Hero with Visible Sun & Moon */}
-      <Hero onOpenQuoteModal={() => handleOpenQuote("General Inquiry")} />
+      {/* Dynamic Celestial Hero with Interactive Sun & Moon */}
+      <Hero onOpenQuoteModal={() => openQuoteModal({ division: "General Inquiry" })} />
 
       {/* 4 Flagship Engineering Divisions */}
       <DivisionCards
-        onSelectDivisionForQuote={(divTitle) => handleOpenQuote(divTitle)}
+        onSelectDivisionForQuote={(divTitle) => openQuoteModal({ division: divTitle })}
       />
 
       {/* Dedicated Pharmaceuticals & Wholesale Distribution Division */}
       <PharmaSection
-        onQuotePharma={() => handleOpenQuote("Pharmaceutical Wholesale Distribution")}
+        onQuotePharma={() =>
+          openQuoteModal({
+            division: "Pharmaceuticals",
+            prefillMessage: "Wholesale pharmaceutical distribution & cold chain supply agreement inquiry.",
+          })
+        }
       />
 
-      {/* Dedicated Himale Cosmetics Showcase with auto-redirect to himale.lk */}
+      {/* Dedicated Himale Cosmetics Showcase with external link to himale.lk */}
       <CosmeticsSection />
 
       {/* Interactive Equipment Sizing & Cost Estimator */}
       <Calculator
-        onQuoteFromEstimate={(summary) => handleOpenQuote(summary)}
+        onQuoteFromEstimate={(division, summary) =>
+          openQuoteModal({ division, prefillMessage: summary })
+        }
       />
 
       {/* Company Legacy, Provincial Expansion & Subsidiaries */}
@@ -47,13 +48,6 @@ export default function HomePage() {
 
       {/* Frequently Asked Questions */}
       <FaqSection />
-
-      {/* Embedded Quote Modal Trigger */}
-      <QuoteModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        initialDivision={selectedDivision}
-      />
     </>
   );
 }

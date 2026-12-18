@@ -2,17 +2,16 @@
 
 import React from "react";
 import {
-  Calendar,
   MapPin,
-  TrendingUp,
   Award,
   Store,
-  Sparkles,
   HeartPulse,
   Sun,
   Truck,
   Zap,
   ThermometerSnowflake,
+  Phone,
+  Mail,
 } from "lucide-react";
 
 export default function LegacyTimeline() {
@@ -59,41 +58,42 @@ export default function LegacyTimeline() {
             <Award size={14} className="text-amber-400" />
             <span>Our Journey of Excellence</span>
           </div>
-          <h2 className="section-main-title">A Legacy Built on Trust, Quality & Growth</h2>
+          <h2 className="section-main-title">A Legacy Built on Trust, Quality &amp; Growth</h2>
           <p className="section-subtitle">
             From our founding headquarters in Kurunegala in 2012 to delivering high-impact industrial
             power, solar energy, and cold storage infrastructure across Sri Lanka.
           </p>
         </div>
 
-        {/* Timeline Grid */}
-        <div className="timeline-grid">
-          {milestones.map((m, idx) => {
-            const Icon = m.icon;
-            return (
-              <div key={m.year} className="timeline-card">
-                <div className="timeline-top">
-                  <div className="timeline-year-badge">{m.year}</div>
-                  <div className="timeline-icon-box">
-                    <Icon size={20} />
+        <div className="timeline-track-wrapper">
+          <div className="timeline-connector-line" aria-hidden="true" />
+          <div className="timeline-grid">
+            {milestones.map((m) => {
+              const Icon = m.icon;
+              return (
+                <div key={m.year} className="timeline-card">
+                  <div className="timeline-top">
+                    <div className="timeline-year-badge">{m.year}</div>
+                    <div className="timeline-icon-box">
+                      <Icon size={20} />
+                    </div>
                   </div>
+                  <h3 className="timeline-card-title">{m.title}</h3>
+                  <div className="timeline-location">
+                    <MapPin size={14} />
+                    <span>{m.province}</span>
+                  </div>
+                  <p className="timeline-card-desc">{m.description}</p>
+                  <div className="timeline-card-accent" />
                 </div>
-                <h3 className="timeline-card-title">{m.title}</h3>
-                <div className="timeline-location">
-                  <MapPin size={14} />
-                  <span>{m.province}</span>
-                </div>
-                <p className="timeline-card-desc">{m.description}</p>
-                <div className="timeline-card-accent" />
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
-        {/* Corporate Subsidiaries & Sister Ventures */}
         <div className="subsidiaries-banner">
           <div className="subsidiary-intro">
-            <span className="sub-badge">Retail & Healthcare Divisions</span>
+            <span className="sub-badge">Retail &amp; Healthcare Divisions</span>
             <h3 className="sub-title">Himale Group Commercial Entities</h3>
             <p className="sub-desc">
               Beyond industrial engineering, our group operates trusted consumer and healthcare
@@ -102,7 +102,6 @@ export default function LegacyTimeline() {
           </div>
 
           <div className="subsidiaries-cards">
-            {/* New Western Pharmacy */}
             <div className="sub-card">
               <div className="sub-icon-box pharma-icon">
                 <HeartPulse size={24} />
@@ -115,27 +114,38 @@ export default function LegacyTimeline() {
                   infant nutrition, surgical supplies, and patient healthcare counseling.
                 </p>
                 <div className="sub-contacts">
-                  <span>📞 +94 37 222 3364</span>
-                  <span>✉️ pharmacy@himaletrade.com</span>
+                  <a href="tel:+94372223364" className="sub-contact-item">
+                    <Phone size={13} className="text-amber-400" />
+                    <span>+94 37 222 3364</span>
+                  </a>
+                  <a href="mailto:pharmacy@himaletrade.com" className="sub-contact-item">
+                    <Mail size={13} className="text-amber-400" />
+                    <span>pharmacy@himaletrade.com</span>
+                  </a>
                 </div>
               </div>
             </div>
 
-            {/* Himale Trading */}
             <div className="sub-card">
               <div className="sub-icon-box trade-icon">
                 <Store size={24} />
               </div>
               <div className="sub-info">
-                <h4>Himale Trading (Retail & Decor)</h4>
+                <h4>Himale Trading (Retail &amp; Decor)</h4>
                 <p className="sub-address">#53, Parakumba Street, Kurunegala</p>
                 <p className="sub-desc-text">
                   Direct importers of professional beauty care products, salon equipment,
                   and modern interior decor collections for businesses and homes.
                 </p>
                 <div className="sub-contacts">
-                  <span>📞 +94 37 222 5495</span>
-                  <span>✉️ trading@himaletrade.com</span>
+                  <a href="tel:+94372225495" className="sub-contact-item">
+                    <Phone size={13} className="text-amber-400" />
+                    <span>+94 37 222 5495</span>
+                  </a>
+                  <a href="mailto:trading@himaletrade.com" className="sub-contact-item">
+                    <Mail size={13} className="text-amber-400" />
+                    <span>trading@himaletrade.com</span>
+                  </a>
                 </div>
               </div>
             </div>

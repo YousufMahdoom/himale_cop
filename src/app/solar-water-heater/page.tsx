@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { assetPath } from "@/lib/assetPath";
-import { Sun, CheckCircle2, ArrowRight, ShieldCheck, Flame, Droplet, Sparkles } from "lucide-react";
+import { Sun, CheckCircle2 } from "lucide-react";
+import SubpageBreadcrumb from "@/components/SubpageBreadcrumb";
+import DivisionSidebar from "@/components/DivisionSidebar";
 
 export const metadata: Metadata = {
   title: "Solar Water Heater Systems Sri Lanka | Evacuated Tube Tech",
@@ -22,6 +23,12 @@ export default function SolarWaterHeaterPage() {
     <article className="subpage-wrapper">
       <section className="subpage-hero">
         <div className="container">
+          <SubpageBreadcrumb
+            items={[
+              { label: "Industrial Divisions", href: "/#divisions" },
+              { label: "Solar Water Heaters" },
+            ]}
+          />
           <div className="subpage-eyebrow">
             <Sun size={16} />
             <span>Renewable Thermal Division • Established 2012</span>
@@ -122,32 +129,14 @@ export default function SolarWaterHeaterPage() {
               </ul>
             </div>
 
-            <aside className="sidebar-card">
-              <h4>Get a Solar Installation Quote</h4>
-              <p className="text-secondary text-sm">
-                Get an instant roof assessment and cost-benefit breakdown from our team in Kurunegala.
-              </p>
-
-              <div className="sub-contacts">
-                <p>📞 <strong>Hotline:</strong> +94 37 222 5495</p>
-                <p>📱 <strong>Mobile:</strong> +94 77 295 6297</p>
-                <p>✉️ <strong>Email:</strong> sales@himaletrade.com</p>
-              </div>
-
-              <a
-                href="https://wa.me/94772956297?text=Hello%20Himale%20Group,%20I%20would%20like%20to%20inquire%20about%20Solar%20Water%20Heater%20installation."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="calc-quote-action-btn"
-              >
-                <span>WhatsApp Solar Specialist</span>
-                <ArrowRight size={15} />
-              </a>
-
-              <Link href="/contact" className="showcase-details-btn text-center">
-                <span>View Showroom Location</span>
-              </Link>
-            </aside>
+            <DivisionSidebar
+              title="Get a Solar Installation Quote"
+              description="Get an instant roof assessment and cost-benefit breakdown from our team in Kurunegala."
+              quoteDivision="Solar Water Heater"
+              whatsappText="Hello Himale Group, I would like to inquire about Solar Water Heater installation."
+              whatsappLabel="WhatsApp Solar Specialist"
+              secondaryLabel="View Showroom Location"
+            />
           </div>
         </div>
       </section>

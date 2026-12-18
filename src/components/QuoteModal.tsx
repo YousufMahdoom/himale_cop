@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   X,
   Send,
@@ -13,18 +13,26 @@ import {
   MessageSquare,
   Sparkles,
 } from "lucide-react";
+import { QuoteDivision } from "@/context/QuoteContext";
 
 interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
-  initialDivision?: string;
+  initialDivision?: QuoteDivision;
+  initialMessage?: string;
 }
 
-export default function QuoteModal({
-  isOpen,
+interface QuoteModalInnerProps {
+  onClose: () => void;
+  initialDivision: QuoteDivision;
+  initialMessage: string;
+}
+
+function QuoteModalInner({
   onClose,
-  initialDivision = "Power Solutions",
-}: QuoteModalProps) {
+  initialDivision,
+  initialMessage,
+}: QuoteModalInnerProps) {
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -32,22 +40,30 @@ export default function QuoteModal({
     email: "",
     division: initialDivision,
     district: "Kurunegala",
-    message: "",
+    message: initialMessage,
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [inquiryId, setInquiryId] = useState("");
+  const firstInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (initialDivision) {
-      setFormData((prev) => ({ ...prev, division: initialDivision }));
-    }
-    if (isOpen) {
-      setSubmitted(false);
-    }
-  }, [initialDivision, isOpen]);
+    firstInputRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-  if (!isOpen) return null;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,13 +76,18 @@ export default function QuoteModal({
     const text = encodeURIComponent(
       `Hello Himale Group,\n\nI would like to request an official quotation:\n*Name:* ${formData.name || "Client"}\n*Company:* ${formData.company || "N/A"}\n*Phone:* ${formData.phone || "N/A"}\n*Division:* ${formData.division}\n*Location:* ${formData.district}\n*Requirements:* ${formData.message || "General consultation"}`
     );
-    window.open(`https://wa.me/94772956297?text=${text}`, "_blank");
+    window.open(`https://wa.me/94772956297?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div
+      className="modal-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quote-modal-title"
+    >
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
-        {/* Close Button */}
         <button
           type="button"
           className="modal-close-btn"
@@ -83,20 +104,24 @@ export default function QuoteModal({
                 <Sparkles size={13} className="text-amber-400" />
                 <span>Fast Engineering Response</span>
               </div>
-              <h3 className="modal-title">Request Commercial Quotation</h3>
+              <h3 id="quote-modal-title" className="modal-title">
+                Request Commercial Quotation
+              </h3>
               <p className="modal-subtitle">
                 Provide your requirements below. Our technical engineering team in Kurunegala
-                will review your specifications and contact you within 2 business hours.
+                will review your specifications and respond within 2 business hours.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-row">
                 <div className="form-field">
-                  <label>
+                  <label htmlFor="quote-name">
                     <User size={14} /> Full Name *
                   </label>
                   <input
+                    ref={firstInputRef}
+                    id="quote-name"
                     type="text"
                     required
                     placeholder="e.g. Ruwan Jayasuriya"
@@ -106,10 +131,11 @@ export default function QuoteModal({
                 </div>
 
                 <div className="form-field">
-                  <label>
+                  <label htmlFor="quote-company">
                     <Building size={14} /> Company / Facility
                   </label>
                   <input
+                    id="quote-company"
                     type="text"
                     placeholder="e.g. Jayasuriya Holdings / Residence"
                     value={formData.company}
@@ -120,10 +146,11 @@ export default function QuoteModal({
 
               <div className="form-row">
                 <div className="form-field">
-                  <label>
+                  <label htmlFor="quote-phone">
                     <Phone size={14} /> Contact Phone *
                   </label>
                   <input
+                    id="quote-phone"
                     type="tel"
                     required
                     placeholder="+94 77 XXX XXXX"
@@ -133,10 +160,11 @@ export default function QuoteModal({
                 </div>
 
                 <div className="form-field">
-                  <label>
+                  <label htmlFor="quote-email">
                     <Mail size={14} /> Email Address
                   </label>
                   <input
+                    id="quote-email"
                     type="email"
                     placeholder="client@company.lk"
                     value={formData.email}
@@ -147,25 +175,30 @@ export default function QuoteModal({
 
               <div className="form-row">
                 <div className="form-field">
-                  <label>Division of Interest *</label>
+                  <label htmlFor="quote-division">Division of Interest *</label>
                   <select
+                    id="quote-division"
                     value={formData.division}
-                    onChange={(e) => setFormData({ ...formData, division: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, division: e.target.value as QuoteDivision })
+                    }
                   >
-                    <option value="Power Solutions">Industrial Power Generators (10-2500 kVA)</option>
+                    <option value="Power Solutions">Industrial Power Generators (5–4375 kVA • Welland UK &amp; LEEGA)</option>
                     <option value="Solar Water Heater">Solar Water Heating Systems (Domestic / Commercial)</option>
-                    <option value="Freezer Truck">Cold Cargo Freezer Trucks & Transport</option>
+                    <option value="Freezer Truck">Cold Cargo Freezer Trucks &amp; Transport</option>
                     <option value="Cool Rooms">Modular Walk-In Cool Rooms (-22°C to +8°C)</option>
-                    <option value="New Western Pharmacy">New Western Pharmacy Supplies</option>
-                    <option value="Himale Trading">Himale Trading (Beauty / Decor)</option>
+                    <option value="Pharmaceuticals">Pharmaceuticals &amp; Wholesale Distribution</option>
+                    <option value="Himale Trading">Himale Trading &amp; Cosmetics (Salon / Decor)</option>
+                    <option value="General Inquiry">General Corporate Inquiry</option>
                   </select>
                 </div>
 
                 <div className="form-field">
-                  <label>
+                  <label htmlFor="quote-district">
                     <MapPin size={14} /> Province / District
                   </label>
                   <select
+                    id="quote-district"
                     value={formData.district}
                     onChange={(e) => setFormData({ ...formData, district: e.target.value })}
                   >
@@ -182,10 +215,11 @@ export default function QuoteModal({
               </div>
 
               <div className="form-field full-width">
-                <label>
-                  <MessageSquare size={14} /> Project Scope & Specifications
+                <label htmlFor="quote-message">
+                  <MessageSquare size={14} /> Project Scope &amp; Specifications
                 </label>
                 <textarea
+                  id="quote-message"
                   rows={3}
                   placeholder="Detail your capacity requirements, site location, timeline, or preferred brand..."
                   value={formData.message}
@@ -215,14 +249,17 @@ export default function QuoteModal({
             <div className="success-icon-wrap">
               <CheckCircle2 size={54} className="text-emerald-400" />
             </div>
-            <h3 className="success-title">Inquiry Received Successfully!</h3>
+            <h3 id="quote-modal-title" className="success-title">
+              Inquiry Prepared Successfully!
+            </h3>
             <p className="success-ref">
               Reference ID: <strong>{inquiryId}</strong>
             </p>
             <p className="success-desc">
-              Thank you, <strong>{formData.name}</strong>. Our engineering representatives for{" "}
-              <strong>{formData.division}</strong> have received your submission. We will contact
-              you at <strong>{formData.phone}</strong> shortly.
+              Thank you, <strong>{formData.name}</strong>. Your inquiry for{" "}
+              <strong>{formData.division}</strong> is ready. For fastest engineering response,
+              send it directly to our Kurunegala team on WhatsApp or await our call at{" "}
+              <strong>{formData.phone}</strong>.
             </p>
 
             <div className="success-actions">
@@ -231,7 +268,7 @@ export default function QuoteModal({
                 className="whatsapp-quote-btn"
                 onClick={handleWhatsAppRedirect}
               >
-                <span>Continue on WhatsApp with Ref #{inquiryId}</span>
+                <span>Send via WhatsApp with Ref #{inquiryId}</span>
               </button>
 
               <button type="button" className="close-success-btn" onClick={onClose}>
@@ -242,5 +279,22 @@ export default function QuoteModal({
         )}
       </div>
     </div>
+  );
+}
+
+export default function QuoteModal({
+  isOpen,
+  onClose,
+  initialDivision = "General Inquiry",
+  initialMessage = "",
+}: QuoteModalProps) {
+  if (!isOpen) return null;
+
+  return (
+    <QuoteModalInner
+      onClose={onClose}
+      initialDivision={initialDivision}
+      initialMessage={initialMessage}
+    />
   );
 }

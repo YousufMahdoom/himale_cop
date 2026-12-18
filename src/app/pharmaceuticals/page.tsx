@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { assetPath } from "@/lib/assetPath";
-import { Pill, HeartPulse, Truck, CheckCircle2, ArrowRight, ShieldCheck, Phone, MapPin, Building2 } from "lucide-react";
+import { Pill, HeartPulse, Truck, CheckCircle2, MapPin } from "lucide-react";
+import SubpageBreadcrumb from "@/components/SubpageBreadcrumb";
+import DivisionSidebar from "@/components/DivisionSidebar";
 
 export const metadata: Metadata = {
   title: "Pharmaceuticals & Wholesale Distribution Sri Lanka | New Western Pharmacy",
@@ -22,12 +23,13 @@ export default function PharmaceuticalsPage() {
     <article className="subpage-wrapper">
       <section className="subpage-hero">
         <div className="container">
+          <SubpageBreadcrumb items={[{ label: "Pharmaceuticals & Healthcare" }]} />
           <div className="subpage-eyebrow">
             <Pill size={16} />
-            <span>Healthcare & Life Sciences Division</span>
+            <span>Healthcare &amp; Life Sciences Division</span>
           </div>
           <h1 className="subpage-title">
-            Pharmaceuticals & Wholesale Distribution
+            Pharmaceuticals &amp; Wholesale Distribution
           </h1>
           <p className="subpage-lead">
             Delivering trusted healthcare solutions for Sri Lanka. Combining our reputable retail
@@ -62,7 +64,6 @@ export default function PharmaceuticalsPage() {
 
               <h3>Two Pillars of Our Healthcare Division</h3>
 
-              {/* Pillar 1 */}
               <div className="timeline-card mb-4">
                 <div className="timeline-top">
                   <span className="font-bold text-rose-500 text-lg">1. New Western Pharmacy (Retail Outlet)</span>
@@ -79,7 +80,6 @@ export default function PharmaceuticalsPage() {
                 </p>
               </div>
 
-              {/* Pillar 2 */}
               <div className="timeline-card">
                 <div className="timeline-top">
                   <span className="font-bold text-blue-500 text-lg">2. Himale Wholesale Pharmaceutical Distribution</span>
@@ -87,7 +87,7 @@ export default function PharmaceuticalsPage() {
                 </div>
                 <div className="timeline-location">
                   <MapPin size={14} />
-                  <span>Central Logistics Hub, Kurunegala • Serving North Western & Neighboring Provinces</span>
+                  <span>Central Logistics Hub, Kurunegala • Serving North Western &amp; Neighboring Provinces</span>
                 </div>
                 <p className="timeline-card-desc">
                   Supplying registered pharmacies, private hospitals, medical centers, and dispensaries.
@@ -96,7 +96,7 @@ export default function PharmaceuticalsPage() {
                 </p>
               </div>
 
-              <h3>Quality Standards & Distribution Capabilities</h3>
+              <h3>Quality Standards &amp; Distribution Capabilities</h3>
               <table className="specs-table">
                 <thead>
                   <tr>
@@ -145,34 +145,27 @@ export default function PharmaceuticalsPage() {
               </ul>
             </div>
 
-            <aside className="sidebar-card">
-              <h4>Healthcare Inquiries</h4>
-              <p className="text-secondary text-sm">
-                For retail prescriptions or wholesale institutional supply agreements, contact our healthcare team.
-              </p>
-
-              <div className="sub-contacts">
-                <p>📍 <strong>Retail Pharmacy:</strong> 39 Maliyadewa St, Kurunegala</p>
-                <p>📞 <strong>Pharmacy Phone:</strong> +94 37 222 3364</p>
-                <p>📞 <strong>Head Office:</strong> +94 37 222 5495</p>
-                <p>📱 <strong>Wholesale Hotline:</strong> +94 77 295 6297</p>
-                <p>✉️ <strong>Email:</strong> sales@himaletrade.com</p>
-              </div>
-
-              <a
-                href="https://wa.me/94772956297?text=Hello%20Himale%20Group,%20I%20would%20like%20to%20inquire%20about%20Pharmaceutical%20Wholesale%20Distribution."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="calc-quote-action-btn"
-              >
-                <span>WhatsApp Pharma Team</span>
-                <ArrowRight size={15} />
-              </a>
-
-              <Link href="/contact" className="showcase-details-btn text-center">
-                <span>View All Branches</span>
-              </Link>
-            </aside>
+            <DivisionSidebar
+              title="Healthcare Inquiries"
+              description="For retail prescriptions or wholesale institutional supply agreements, contact our healthcare team."
+              quoteDivision="Pharmaceuticals"
+              whatsappText="Hello Himale Group, I would like to inquire about Pharmaceutical Wholesale Distribution."
+              whatsappLabel="WhatsApp Pharma Team"
+              secondaryLabel="View All Branches"
+              extraContacts={[
+                {
+                  label: "Retail Pharmacy",
+                  value: "39 Maliyadewa St, Kurunegala",
+                  icon: "pin",
+                },
+                {
+                  label: "Pharmacy Phone",
+                  value: "+94 37 222 3364",
+                  href: "tel:+94372223364",
+                  icon: "phone",
+                },
+              ]}
+            />
           </div>
         </div>
       </section>

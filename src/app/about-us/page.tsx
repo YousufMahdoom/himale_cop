@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { assetPath } from "@/lib/assetPath";
-import { Award, Compass, Target, MapPin, CheckCircle2, ArrowRight, Building2, Users } from "lucide-react";
+import { Award, CheckCircle2 } from "lucide-react";
+import SubpageBreadcrumb from "@/components/SubpageBreadcrumb";
+import DivisionSidebar from "@/components/DivisionSidebar";
 
 export const metadata: Metadata = {
   title: "About Us | Himale Group Sri Lanka - Vision, Mission & Legacy",
@@ -21,13 +22,12 @@ export default function AboutUsPage() {
     <article className="subpage-wrapper">
       <section className="subpage-hero">
         <div className="container">
+          <SubpageBreadcrumb items={[{ label: "About Us" }]} />
           <div className="subpage-eyebrow">
             <Award size={16} />
-            <span>Corporate Profile & Vision</span>
+            <span>Corporate Profile &amp; Vision</span>
           </div>
-          <h1 className="subpage-title">
-            About Himale Group
-          </h1>
+          <h1 className="subpage-title">About Himale Group</h1>
           <p className="subpage-lead">
             Headquartered in Kurunegala since 2012, Himale Group has grown into a leading
             multi-dimensional trading, logistics, and engineering entity dedicated to powering
@@ -69,7 +69,7 @@ export default function AboutUsPage() {
               </p>
 
               <h3>Strategic Expansion Journey</h3>
-              <div className="timeline-grid mt-4">
+              <div className="about-timeline-grid mt-4">
                 <div className="timeline-card">
                   <div className="timeline-year-badge">2012</div>
                   <h4 className="font-bold text-base mt-1">Solar Thermal Launch</h4>
@@ -80,7 +80,7 @@ export default function AboutUsPage() {
 
                 <div className="timeline-card">
                   <div className="timeline-year-badge">2014</div>
-                  <h4 className="font-bold text-base mt-1">Cold Chain & Generators</h4>
+                  <h4 className="font-bold text-base mt-1">Cold Chain &amp; Generators</h4>
                   <p className="text-secondary text-sm mt-1">
                     Launched our in-house fleet of sub-zero refrigerated freezer trucks for client cold-chain logistics alongside heavy-duty industrial backup diesel generators.
                   </p>
@@ -112,34 +112,27 @@ export default function AboutUsPage() {
               </ul>
             </div>
 
-            <aside className="sidebar-card">
-              <h4>Kurunegala Head Office</h4>
-              <p className="text-secondary text-sm">
-                Visit our central operations depot or speak with senior company management.
-              </p>
-
-              <div className="sub-contacts">
-                <p>📍 <strong>Address:</strong> #.53 Parakumba St, Kurunegala, Sri Lanka</p>
-                <p>📞 <strong>Phone:</strong> +94 37 222 5495</p>
-                <p>📱 <strong>Mobile:</strong> +94 77 295 6297</p>
-                <p>✉️ <strong>Email:</strong> sales@himaletrade.com</p>
-              </div>
-
-              <div className="sidebar-divider my-2" />
-
-              <h4>Group Subsidiaries</h4>
-              <p className="text-xs text-secondary">
-                <strong>New Western Pharmacy:</strong> 39 Maliyadewa St, Kurunegala (+94 37 222 3364)
-              </p>
-              <p className="text-xs text-secondary mt-1">
-                <strong>Himale Trading:</strong> Beauty & Saloon Decor (+94 37 222 5495)
-              </p>
-
-              <Link href="/contact" className="calc-quote-action-btn mt-3 text-center">
-                <span>Contact Leadership</span>
-                <ArrowRight size={15} />
-              </Link>
-            </aside>
+            <DivisionSidebar
+              title="Kurunegala Head Office"
+              description="Visit our central operations depot or speak with senior company management."
+              quoteDivision="General Inquiry"
+              whatsappText="Hello Himale Group, I would like to connect with your corporate team."
+              whatsappLabel="WhatsApp Head Office"
+              secondaryLabel="Contact Leadership"
+              extraContacts={[
+                {
+                  label: "Address",
+                  value: "#.53 Parakumba St, Kurunegala, Sri Lanka",
+                  icon: "pin",
+                },
+                {
+                  label: "New Western Pharmacy",
+                  value: "+94 37 222 3364",
+                  href: "tel:+94372223364",
+                  icon: "phone",
+                },
+              ]}
+            />
           </div>
         </div>
       </section>

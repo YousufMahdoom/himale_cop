@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { assetPath } from "@/lib/assetPath";
@@ -10,10 +10,7 @@ import {
   Truck,
   CheckCircle,
   ArrowRight,
-  Shield,
-  Gauge,
   ThermometerSnowflake,
-  Activity,
 } from "lucide-react";
 
 interface DivisionCardsProps {
@@ -22,31 +19,32 @@ interface DivisionCardsProps {
 
 export default function DivisionCards({ onSelectDivisionForQuote }: DivisionCardsProps) {
   const [activeTab, setActiveTab] = useState<number>(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const divisions = [
     {
       id: "power-solutions",
       title: "Industrial Power Solutions",
-      subtitle: "High Capacity Diesel Generators & Standby Systems",
+      subtitle: "Welland Power (UK) & LEEGA Diesel Generators",
       icon: Zap,
       accentClass: "power",
       image: assetPath("/images/power-solutions.jpg"),
       href: "/power-solutions",
-      established: "Started 2014 in North Western Province",
-      badge: "10 kVA - 2500 kVA",
+      established: "Started 2014 • Welland UK & LEEGA Range",
+      badge: "5 kVA - 4375 kVA",
       description:
-        "Himale Group’s core multi-dimensional engineering effort delivers turnkey alternative power generation to cater to unmet industrial demands across Sri Lanka. We supply, commission, and service premium diesel generator units with computerized ATS synchronization, acoustic canopies, and round-the-clock emergency support.",
+        "Himale Group’s core multi-dimensional engineering division supplies British-built Welland Power (5–2000 kVA) and LEEGA Power (10–4375 kVA) diesel generating sets across Sri Lanka. Engineered for Prime, Standby, and Synchronised multi-set power with Deep Sea Electronics controllers, brushless AVR alternators, and acoustic canopies or ISO containers.",
       specs: [
-        { label: "Capacity Range", value: "10 kVA to 2500 kVA Prime / Standby" },
-        { label: "Engine Options", value: "Cummins, Perkins, Baudouin, Ricardo" },
-        { label: "Acoustic Rating", value: "Super Silent Soundproof (<68 dB @ 7m)" },
-        { label: "Control Panels", value: "Smart Digital DeepSea / ComAp ATS Sync" },
+        { label: "Capacity Range", value: "5 kVA to 4375 kVA (50Hz / 60Hz)" },
+        { label: "Engine Platforms", value: "Cummins, Perkins, Volvo Penta, Baudouin, MTU, Yuchai" },
+        { label: "Alternators", value: "Stamford, Mecc Alte, Leroy-Somer, Marathon (AVR)" },
+        { label: "Controls & Enclosures", value: "Deep Sea DSE 7120 / 7320 / 8610 • Silent & ISO Boxes" },
       ],
       features: [
-        "Automatic Transfer Switches (ATS) with instantaneous mains failure response",
-        "Weatherproof galvanized steel sound-attenuated enclosures",
-        "Preventive Maintenance Contracts (AMC) with genuine spare parts supply",
-        "Expanding deployment across North Western, Southern & Central industrial zones",
+        "UK-built Welland Power (5–2000 kVA) & LEEGA Power (10–4375 kVA) gensets",
+        "Deep Sea Electronics AMF/ATS & DSE 8610 set-to-set or grid paralleling switchgear",
+        "Open Type, Galvanized Silent Canopies (down to 65 dB(A) @ 1m), & 20ft/40ft ISO Power Boxes",
+        "ISO9001 certified builds with 24/7 breakdown support & genuine OEM spare parts",
       ],
     },
     {
@@ -126,14 +124,26 @@ export default function DivisionCards({ onSelectDivisionForQuote }: DivisionCard
     },
   ];
 
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    let nextIdx = idx;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % divisions.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + divisions.length) % divisions.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = divisions.length - 1;
+    else return;
+
+    e.preventDefault();
+    setActiveTab(nextIdx);
+    tabRefs.current[nextIdx]?.focus();
+  };
+
   return (
     <section className="divisions-section" id="divisions">
       <div className="container">
-        {/* Section Header */}
         <div className="section-head text-center">
           <span className="section-eyebrow">Our 4 Core Industrial Pillars</span>
           <h2 className="section-main-title">
-            Specialized Equipment & Engineering Infrastructure
+            Specialized Equipment &amp; Engineering Infrastructure
           </h2>
           <p className="section-subtitle">
             Explore the multi-dimensional operations of Himale Group. From alternative energy
@@ -141,18 +151,25 @@ export default function DivisionCards({ onSelectDivisionForQuote }: DivisionCard
           </p>
         </div>
 
-        {/* Division Tab Switcher */}
-        <div className="division-tab-nav" role="tablist">
+        <div className="division-tab-nav" role="tablist" aria-label="Industrial Divisions">
           {divisions.map((div, idx) => {
             const Icon = div.icon;
             const isActive = activeTab === idx;
             return (
               <button
                 key={div.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
+                id={`tab-${div.id}`}
+                type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls={`panel-${div.id}`}
+                tabIndex={isActive ? 0 : -1}
                 className={`div-tab-btn ${isActive ? "active" : ""} tab-${div.accentClass}`}
                 onClick={() => setActiveTab(idx)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
                 <Icon size={18} />
                 <span className="tab-btn-title">{div.title}</span>
@@ -162,14 +179,18 @@ export default function DivisionCards({ onSelectDivisionForQuote }: DivisionCard
           })}
         </div>
 
-        {/* Active Division Feature Showcase */}
         {divisions.map((item, idx) => {
           if (idx !== activeTab) return null;
           const Icon = item.icon;
           return (
-            <div key={item.id} className="division-showcase-panel active-panel">
+            <div
+              key={item.id}
+              id={`panel-${item.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${item.id}`}
+              className={`division-showcase-panel active-panel panel-${item.accentClass}`}
+            >
               <div className="showcase-grid tab-panel-animate">
-                {/* Visual Media Column */}
                 <div className="showcase-visual-col">
                   <div className="image-frame">
                     <Image
@@ -189,7 +210,6 @@ export default function DivisionCards({ onSelectDivisionForQuote }: DivisionCard
                     </div>
                   </div>
 
-                  {/* Quick Specs Grid */}
                   <div className="specs-card-grid">
                     {item.specs.map((spec) => (
                       <div key={spec.label} className="spec-tile">
@@ -200,17 +220,21 @@ export default function DivisionCards({ onSelectDivisionForQuote }: DivisionCard
                   </div>
                 </div>
 
-                {/* Content & Details Column */}
                 <div className="showcase-details-col">
-                  <div className="division-meta-tag">
-                    <Icon size={16} />
-                    <span>{item.subtitle}</span>
+                  <div className="division-meta-row">
+                    <div className={`division-meta-tag tag-${item.accentClass}`}>
+                      <Icon size={16} />
+                      <span>{item.subtitle}</span>
+                    </div>
+                    <span className="division-index-pill">
+                      0{idx + 1} / 0{divisions.length}
+                    </span>
                   </div>
 
                   <h3 className="showcase-h3">{item.title}</h3>
                   <p className="showcase-desc">{item.description}</p>
 
-                  <h4 className="features-h4">Key Capabilities & Features:</h4>
+                  <h4 className="features-h4">Key Capabilities &amp; Features:</h4>
                   <ul className="features-checklist">
                     {item.features.map((feat) => (
                       <li key={feat} className="feature-check-item">
@@ -220,7 +244,6 @@ export default function DivisionCards({ onSelectDivisionForQuote }: DivisionCard
                     ))}
                   </ul>
 
-                  {/* Actions */}
                   <div className="showcase-cta-group">
                     <button
                       type="button"

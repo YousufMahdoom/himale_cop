@@ -6,13 +6,12 @@ import Link from "next/link";
 import { assetPath } from "@/lib/assetPath";
 import {
   HeartPulse,
-  Pill,
   Truck,
   CheckCircle2,
   ArrowRight,
+  MapPin,
+  Phone,
   ShieldCheck,
-  Building2,
-  ThermometerSnowflake,
 } from "lucide-react";
 
 interface PharmaSectionProps {
@@ -26,10 +25,10 @@ export default function PharmaSection({ onQuotePharma }: PharmaSectionProps) {
         <div className="section-head text-center">
           <div className="inline-badge">
             <HeartPulse size={14} className="text-rose-400" />
-            <span>Healthcare & Life Sciences Division</span>
+            <span>Healthcare &amp; Life Sciences Division</span>
           </div>
           <h2 className="section-main-title">
-            Pharmaceuticals & Wholesale Distribution
+            Pharmaceuticals &amp; Wholesale Distribution
           </h2>
           <p className="section-subtitle">
             Ensuring reliable, temperature-monitored pharmaceutical supply chains across Sri Lanka.
@@ -37,9 +36,7 @@ export default function PharmaSection({ onQuotePharma }: PharmaSectionProps) {
           </p>
         </div>
 
-        {/* 2 Flagship Healthcare Pillars */}
         <div className="pharma-two-pillars-grid">
-          {/* Pillar 1: New Western Pharmacy (Retail) */}
           <div className="pharma-pillar-card">
             <div className="pharma-card-header">
               <div className="pharma-icon-badge retail-badge">
@@ -48,7 +45,10 @@ export default function PharmaSection({ onQuotePharma }: PharmaSectionProps) {
               <div>
                 <span className="pharma-type-tag">Retail Community Pharmacy</span>
                 <h3 className="pharma-pillar-title">New Western Pharmacy</h3>
-                <p className="pharma-location-text">📍 39, Maliyadewa Street, Kurunegala</p>
+                <p className="pharma-location-text inline-flex-icon">
+                  <MapPin size={13} className="text-rose-400 shrink-0" />
+                  <span>39, Maliyadewa Street, Kurunegala</span>
+                </p>
               </div>
             </div>
 
@@ -69,31 +69,39 @@ export default function PharmaSection({ onQuotePharma }: PharmaSectionProps) {
               </li>
               <li>
                 <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                <span>Mother & baby care nutrition, baby formulas, and pediatric supplies</span>
+                <span>Mother &amp; baby care nutrition, baby formulas, and pediatric supplies</span>
               </li>
               <li>
                 <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                <span>Direct prescription hotline: <strong>+94 37 222 3364</strong></span>
+                <span>
+                  Direct prescription hotline:{" "}
+                  <a href="tel:+94372223364" className="inline-link-accent">
+                    <strong>+94 37 222 3364</strong>
+                  </a>
+                </span>
               </li>
             </ul>
 
             <div className="pharma-card-actions">
               <a href="tel:+94372223364" className="pharma-call-btn">
+                <Phone size={14} />
                 <span>Call Pharmacy: +94 37 222 3364</span>
               </a>
             </div>
           </div>
 
-          {/* Pillar 2: Pharmaceutical Distribution (Wholesale) */}
           <div className="pharma-pillar-card">
             <div className="pharma-card-header">
               <div className="pharma-icon-badge wholesale-badge">
                 <Truck size={24} />
               </div>
               <div>
-                <span className="pharma-type-tag">Wholesale Supply & Logistics</span>
+                <span className="pharma-type-tag">Wholesale Supply &amp; Logistics</span>
                 <h3 className="pharma-pillar-title">Himale Pharma Distribution</h3>
-                <p className="pharma-location-text">📍 Central Cold Chain Depot, Kurunegala</p>
+                <p className="pharma-location-text inline-flex-icon">
+                  <MapPin size={13} className="text-blue-500 shrink-0" />
+                  <span>Central Cold Chain Depot, Kurunegala</span>
+                </p>
               </div>
             </div>
 
@@ -114,11 +122,16 @@ export default function PharmaSection({ onQuotePharma }: PharmaSectionProps) {
               </li>
               <li>
                 <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                <span>Scheduled distribution routes to hospitals & regional pharmacies</span>
+                <span>Scheduled distribution routes to hospitals &amp; regional pharmacies</span>
               </li>
               <li>
                 <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                <span>Wholesale bulk inquiries: <strong>sales@himaletrade.com</strong></span>
+                <span>
+                  Wholesale bulk inquiries:{" "}
+                  <a href="mailto:sales@himaletrade.com" className="inline-link-accent">
+                    <strong>sales@himaletrade.com</strong>
+                  </a>
+                </span>
               </li>
             </ul>
 
@@ -131,7 +144,6 @@ export default function PharmaSection({ onQuotePharma }: PharmaSectionProps) {
           </div>
         </div>
 
-        {/* Visual Banner of Warehouse */}
         <div className="pharma-banner-card mt-6">
           <div className="pharma-banner-grid">
             <div className="pharma-banner-img-wrap">
@@ -144,8 +156,10 @@ export default function PharmaSection({ onQuotePharma }: PharmaSectionProps) {
               />
             </div>
             <div className="pharma-banner-content">
-              <span className="section-eyebrow">Islandwide Cold Chain Integrity</span>
-              <h3>Certified Storage & Distribution Standards</h3>
+              <span className="section-eyebrow inline-flex-icon">
+                <ShieldCheck size={14} /> Islandwide Cold Chain Integrity
+              </span>
+              <h3>Certified Storage &amp; Distribution Standards</h3>
               <p>
                 Pharmaceutical safety is non-negotiable. Combined with Himale Group’s in-house
                 fleet of temperature-controlled freezer trucks, our pharmaceutical distribution division

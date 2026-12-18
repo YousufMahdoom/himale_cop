@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { assetPath } from "@/lib/assetPath";
-import { ThermometerSnowflake, CheckCircle2, ArrowRight } from "lucide-react";
+import { ThermometerSnowflake, CheckCircle2 } from "lucide-react";
+import SubpageBreadcrumb from "@/components/SubpageBreadcrumb";
+import DivisionSidebar from "@/components/DivisionSidebar";
 
 export const metadata: Metadata = {
   title: "Modular Walk-In Cool Rooms & Cold Storage Sri Lanka | Himale Group",
@@ -22,6 +23,12 @@ export default function CoolRoomsPage() {
     <article className="subpage-wrapper">
       <section className="subpage-hero">
         <div className="container">
+          <SubpageBreadcrumb
+            items={[
+              { label: "Industrial Divisions", href: "/#divisions" },
+              { label: "Modular Cool Rooms" },
+            ]}
+          />
           <div className="subpage-eyebrow">
             <ThermometerSnowflake size={16} />
             <span>Cold Storage &amp; Thermal Engineering Division</span>
@@ -123,32 +130,14 @@ export default function CoolRoomsPage() {
               </ul>
             </div>
 
-            <aside className="sidebar-card">
-              <h4>Build a Cool Room at Your Facility</h4>
-              <p className="text-secondary text-sm">
-                Whether you need a compact restaurant chiller or a multi-bay industrial freezer warehouse, our cold chain engineers handle thermal load sizing and turnkey installation.
-              </p>
-
-              <div className="sub-contacts">
-                <p>📞 <strong>Hotline:</strong> +94 37 222 5495</p>
-                <p>📱 <strong>Mobile:</strong> +94 77 295 6297</p>
-                <p>✉️ <strong>Email:</strong> sales@himaletrade.com</p>
-              </div>
-
-              <a
-                href="https://wa.me/94772956297?text=Hello%20Himale%20Group,%20I%20would%20like%20to%20inquire%20about%20Modular%20Walk-In%20Cool%20Rooms%20and%20Cold%20Storage."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="calc-quote-action-btn"
-              >
-                <span>WhatsApp Cold Chain Engineer</span>
-                <ArrowRight size={15} />
-              </a>
-
-              <Link href="/contact" className="showcase-details-btn text-center">
-                <span>Contact Kurunegala HQ</span>
-              </Link>
-            </aside>
+            <DivisionSidebar
+              title="Build a Cool Room at Your Facility"
+              description="Whether you need a compact restaurant chiller or a multi-bay industrial freezer warehouse, our cold chain engineers handle thermal load sizing and turnkey installation."
+              quoteDivision="Cool Rooms"
+              whatsappText="Hello Himale Group, I would like to inquire about Modular Walk-In Cool Rooms and Cold Storage."
+              whatsappLabel="WhatsApp Cold Chain Engineer"
+              secondaryLabel="Contact Kurunegala HQ"
+            />
           </div>
         </div>
       </section>

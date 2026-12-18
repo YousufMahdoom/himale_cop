@@ -16,11 +16,13 @@ export const metadata: Metadata = {
     template: "%s | Himale Group",
   },
   description:
-    "Himale Group is Sri Lanka's leading industrial solutions provider based in Kurunegala. Supplying high-capacity diesel generators (10-2500 kVA), solar water heaters, refrigerated freezer trucks (-20°C), and modular walk-in cool rooms (-22°C to +8°C).",
+    "Himale Group is Sri Lanka's leading industrial solutions provider based in Kurunegala. Supplying Welland Power (UK) and LEEGA diesel generators (5-4375 kVA), solar water heaters, refrigerated freezer trucks (-20°C), and modular walk-in cool rooms (-22°C to +8°C).",
   keywords: [
     "Himale Group",
     "Himale Trading Company",
     "Power Solutions Sri Lanka",
+    "Welland Power Generators Sri Lanka",
+    "LEEGA Diesel Generators Sri Lanka",
     "Industrial Diesel Generators Kurunegala",
     "Freezer Truck Sri Lanka",
     "Refrigerated Transport Cold Chain",

@@ -19,9 +19,8 @@ import {
   Send,
   ExternalLink,
   Sparkles,
-  Pill,
-  Building2,
-  HeartPulse,
+  MapPin,
+  Mail,
 } from "lucide-react";
 
 interface HeaderProps {
@@ -29,62 +28,78 @@ interface HeaderProps {
 }
 
 export default function Header({ onOpenQuoteModal }: HeaderProps) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [divisionsDropdownOpen, setDivisionsDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLLIElement>(null);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
+  const [dropdownOpenPath, setDropdownOpenPath] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLLIElement>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const mobileMenuOpen = mobileOpenPath === pathname;
+  const divisionsDropdownOpen = dropdownOpenPath === pathname;
+
+  const setMobileMenuOpen = (open: boolean) => {
+    setMobileOpenPath(open ? pathname : null);
+  };
+
+  const setDivisionsDropdownOpen = (open: boolean | ((prev: boolean) => boolean)) => {
+    setDropdownOpenPath((prev) => {
+      const currentOpen = prev === pathname;
+      const nextOpen = typeof open === "function" ? open(currentOpen) : open;
+      return nextOpen ? pathname : null;
+    });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
       const scrolled = window.scrollY > 15;
       setIsScrolled(scrolled);
       if (scrolled) {
-        setDivisionsDropdownOpen(false);
+        setDropdownOpenPath(null);
       }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Hover handlers with debounce grace period
   const handleDropdownEnter = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setDivisionsDropdownOpen(true);
+    setDropdownOpenPath(pathname);
   };
 
   const handleDropdownLeave = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => {
-      setDivisionsDropdownOpen(false);
+      setDropdownOpenPath(null);
     }, 220);
   };
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        setDivisionsDropdownOpen(false);
+        setDropdownOpenPath(null);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDropdownOpenPath(null);
+        setMobileOpenPath(null);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleEscape);
+    };
   }, []);
-
-  // Close menus on page navigation
-  useEffect(() => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setDivisionsDropdownOpen(false);
-    setMobileMenuOpen(false);
-  }, [pathname]);
 
   const industrialDivisions = [
     {
       href: "/power-solutions",
       title: "Power Solutions",
-      subtitle: "10 kVA – 2500 kVA Heavy Duty Generators",
+      subtitle: "5 kVA – 4375 kVA • Welland UK & LEEGA",
       icon: Zap,
       accentClass: "power",
     },
@@ -126,17 +141,21 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
           <div className="utility-left">
             <span className="hq-tag">
               <span className="live-dot" />
-              Kurunegala HQ • Islandwide Service
+              <span>
+                Kurunegala HQ<span className="hq-service-suffix"> • Islandwide Service</span>
+              </span>
             </span>
-            <span className="utility-divider">|</span>
+            <span className="utility-divider" aria-hidden="true">|</span>
             <span className="utility-hotline">
-              <Phone size={13} className="text-amber-400" />
-              Hotlines: <a href="tel:+94372225495">+94 37 222 5495</a> / <a href="tel:+94772956297">+94 77 295 6297</a>
+              <Phone size={12} className="text-amber-400 shrink-0" aria-hidden="true" />
+              <span className="hotline-prefix">Hotlines:</span>
+              <a href="tel:+94372225495">+94 37 222 5495</a>
+              <span className="hotline-sep" aria-hidden="true">/</span>
+              <a href="tel:+94772956297">+94 77 295 6297</a>
             </span>
           </div>
 
           <div className="utility-right">
-            {/* Celestial Controller in Top Bar */}
             <CelestialController />
           </div>
         </div>
@@ -145,7 +164,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
       {/* Main Sticky Navigation Bar */}
       <header className={`main-header ${isScrolled ? "scrolled" : ""}`}>
         <div className="container header-container">
-          {/* Official Himale Group Logo */}
           <Link href="/" className="brand-official-logo-link" aria-label="Himale Group Home">
             <Image
               src={assetPath("/images/himaletrade_original_logo.png")}
@@ -157,7 +175,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
             />
           </Link>
 
-          {/* Desktop Navigation - Organized with UI/UX Dropdown Hierarchy */}
           <nav className="desktop-nav" aria-label="Main Navigation">
             <ul className="nav-list">
               <li className="nav-item">
@@ -170,7 +187,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                 </Link>
               </li>
 
-              {/* Categorized Industrial Divisions Dropdown */}
               <li
                 className="nav-item dropdown-item"
                 ref={dropdownRef}
@@ -186,6 +202,7 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                     setDivisionsDropdownOpen((prev) => !prev);
                   }}
                   aria-expanded={divisionsDropdownOpen}
+                  aria-haspopup="true"
                 >
                   <span>Industrial Divisions</span>
                   <ChevronDown
@@ -195,13 +212,16 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                   {isDivisionsActive && <span className="nav-active-pill" />}
                 </button>
 
-                {/* Dropdown Menu */}
                 {divisionsDropdownOpen && (
                   <div
                     className="divisions-dropdown-menu"
                     onMouseEnter={handleDropdownEnter}
                     onMouseLeave={handleDropdownLeave}
                   >
+                    <div className="dropdown-header-label">
+                      <span>Turnkey Engineering &amp; Cold Chain</span>
+                      <span className="dropdown-header-badge">4 Core Pillars</span>
+                    </div>
                     <div className="dropdown-grid">
                       {industrialDivisions.map((div) => {
                         const Icon = div.icon;
@@ -231,7 +251,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                 )}
               </li>
 
-              {/* Healthcare & Pharmaceuticals */}
               <li className="nav-item">
                 <Link
                   href="/pharmaceuticals"
@@ -242,7 +261,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                 </Link>
               </li>
 
-              {/* Himale Cosmetics (highlighted external link to himale.lk) */}
               <li className="nav-item">
                 <a
                   href="https://himale.lk"
@@ -257,7 +275,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                 </a>
               </li>
 
-              {/* About Us */}
               <li className="nav-item">
                 <Link
                   href="/about-us"
@@ -268,7 +285,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                 </Link>
               </li>
 
-              {/* Contact */}
               <li className="nav-item">
                 <Link
                   href="/contact"
@@ -281,7 +297,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
             </ul>
           </nav>
 
-          {/* Header Action Buttons */}
           <div className="header-actions">
             <a
               href="https://wa.me/94772956297?text=Hello%20Himale%20Group,%20I%20would%20like%20to%20inquire%20about%20your%20services."
@@ -289,6 +304,7 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
               rel="noopener noreferrer"
               className="whatsapp-btn"
               title="Quick WhatsApp Consultation"
+              aria-label="Chat on WhatsApp"
             >
               <Send size={14} />
               <span className="wa-text">WhatsApp</span>
@@ -304,19 +320,18 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
               <ChevronRight size={15} />
             </button>
 
-            {/* Mobile Hamburger Toggle */}
             <button
               type="button"
               className="mobile-hamburger"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation menu"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="mobile-menu-drawer">
             <div className="mobile-menu-inner">
@@ -332,7 +347,6 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                   </Link>
                 </li>
 
-                {/* Mobile Industrial Divisions Group */}
                 <li className="mobile-section-label">Industrial Divisions</li>
                 {industrialDivisions.map((div) => (
                   <li key={div.href}>
@@ -347,14 +361,14 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                   </li>
                 ))}
 
-                <li className="mobile-section-label">Healthcare & Beauty</li>
+                <li className="mobile-section-label">Healthcare &amp; Beauty</li>
                 <li>
                   <Link
                     href="/pharmaceuticals"
                     className={`mobile-nav-link ${pathname === "/pharmaceuticals" ? "active" : ""}`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    <span>Pharmaceuticals (Retail & Wholesale)</span>
+                    <span>Pharmaceuticals (Retail &amp; Wholesale)</span>
                     <ChevronRight size={16} />
                   </Link>
                 </li>
@@ -367,7 +381,10 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                     className="mobile-nav-link mobile-cosmetics-link"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    <span>✨ Himale Cosmetics (himale.lk)</span>
+                    <span className="inline-flex-icon">
+                      <Sparkles size={15} className="text-amber-400" />
+                      Himale Cosmetics (himale.lk)
+                    </span>
                     <ExternalLink size={16} />
                   </a>
                 </li>
@@ -389,7 +406,7 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                     className={`mobile-nav-link ${pathname === "/contact" ? "active" : ""}`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    <span>Contact & Offices</span>
+                    <span>Contact &amp; Offices</span>
                     <ChevronRight size={16} />
                   </Link>
                 </li>
@@ -401,7 +418,7 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                   className="mobile-quote-btn"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenQuoteModal && onOpenQuoteModal();
+                    onOpenQuoteModal?.();
                   }}
                 >
                   Request Industrial Quote
@@ -417,9 +434,15 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
                   <span>Chat on WhatsApp</span>
                 </a>
                 <div className="mobile-contact-info">
-                  <p>📍 #53 Parakumba Street, Kurunegala</p>
-                  <p>📞 +94 37 222 5495 / +94 77 295 6297</p>
-                  <p>✉️ sales@himaletrade.com</p>
+                  <p className="mobile-contact-line">
+                    <MapPin size={14} /> <span>#53 Parakumba Street, Kurunegala</span>
+                  </p>
+                  <p className="mobile-contact-line">
+                    <Phone size={14} /> <span>+94 37 222 5495 / +94 77 295 6297</span>
+                  </p>
+                  <p className="mobile-contact-line">
+                    <Mail size={14} /> <span>sales@himaletrade.com</span>
+                  </p>
                 </div>
               </div>
             </div>

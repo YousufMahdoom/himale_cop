@@ -28,7 +28,6 @@ export default function Footer() {
 
   return (
     <footer className="main-footer" id="footer-section">
-      {/* Top Footer Banner */}
       <div className="footer-cta-banner">
         <div className="container cta-banner-inner">
           <div className="cta-banner-text">
@@ -54,7 +53,6 @@ export default function Footer() {
 
       <div className="container footer-main-content">
         <div className="footer-grid">
-          {/* Col 1: Brand & Legacy */}
           <div className="footer-col col-brand">
             <div className="footer-logo">
               <Image
@@ -76,7 +74,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Core Engineering Divisions */}
           <div className="footer-col">
             <h4 className="footer-col-title">Core Divisions</h4>
             <ul className="footer-links-list">
@@ -95,7 +92,7 @@ export default function Footer() {
               <li>
                 <Link href="/freezer-truck" className="footer-link">
                   <Truck size={14} className="link-icon" />
-                  <span>Freezer Truck & Cold Logistics</span>
+                  <span>Freezer Truck &amp; Cold Logistics</span>
                 </Link>
               </li>
               <li>
@@ -107,7 +104,7 @@ export default function Footer() {
               <li>
                 <Link href="/pharmaceuticals" className="footer-link">
                   <Pill size={14} className="link-icon" />
-                  <span>Pharmaceuticals & Distribution</span>
+                  <span>Pharmaceuticals &amp; Distribution</span>
                 </Link>
               </li>
               <li>
@@ -118,17 +115,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Subsidiaries & Retail */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Retail, Beauty & Healthcare</h4>
+            <h4 className="footer-col-title">Retail, Beauty &amp; Healthcare</h4>
 
-            {/* Himale Cosmetics */}
             <div className="footer-subsidiary-block mb-3">
               <div className="sub-header">
                 <Sparkles size={16} className="text-rose-400" />
                 <strong>Himale Cosmetics</strong>
               </div>
-              <p className="sub-detail">Beauty Care & Salon Equipment</p>
+              <p className="sub-detail">Beauty Care &amp; Salon Equipment</p>
               <a
                 href="https://himale.lk"
                 target="_blank"
@@ -140,37 +135,40 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* New Western Pharmacy */}
             <div className="footer-subsidiary-block mb-3">
               <div className="sub-header">
                 <HeartPulse size={16} className="text-rose-400" />
                 <strong>New Western Pharmacy</strong>
               </div>
               <p className="sub-detail">39 Maliyadewa St, Kurunegala</p>
-              <p className="sub-contact">📞 +94 37 222 3364</p>
+              <a href="tel:+94372223364" className="sub-contact inline-flex-icon mt-1">
+                <Phone size={12} className="text-amber-400" />
+                <span>+94 37 222 3364</span>
+              </a>
             </div>
 
-            {/* Himale Trading */}
             <div className="footer-subsidiary-block">
               <div className="sub-header">
                 <Store size={16} className="text-amber-400" />
                 <strong>Himale Trading</strong>
               </div>
               <p className="sub-detail">#53 Parakumba St, Kurunegala</p>
-              <p className="sub-contact">📞 +94 37 222 5495</p>
+              <a href="tel:+94372225495" className="sub-contact inline-flex-icon mt-1">
+                <Phone size={12} className="text-amber-400" />
+                <span>+94 37 222 5495</span>
+              </a>
             </div>
           </div>
 
-          {/* Col 4: Head Office Contact */}
           <div className="footer-col col-contact">
             <h4 className="footer-col-title">Headquarters</h4>
             <ul className="contact-details-list">
               <li>
-                <MapPin size={17} className="contact-icon text-amber-400" />
+                <MapPin size={17} className="contact-icon text-amber-400 shrink-0" />
                 <span>#.53 Parakumba Street, Kurunegala, Sri Lanka</span>
               </li>
               <li>
-                <Phone size={17} className="contact-icon text-amber-400" />
+                <Phone size={17} className="contact-icon text-amber-400 shrink-0" />
                 <div>
                   <a href="tel:+94372225495">+94 37 222 5495</a>
                   <br />
@@ -180,7 +178,7 @@ export default function Footer() {
                 </div>
               </li>
               <li>
-                <Mail size={17} className="contact-icon text-amber-400" />
+                <Mail size={17} className="contact-icon text-amber-400 shrink-0" />
                 <a href="mailto:sales@himaletrade.com">sales@himaletrade.com</a>
               </li>
             </ul>
@@ -195,10 +193,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright and Back-to-Top */}
         <div className="footer-bottom-row">
           <p className="copyright-text">
-            © {new Date().getFullYear()} Himale Group. All Rights Reserved. Trusted Partner of Industry Solutions, Logistics & Healthcare.
+            © {new Date().getFullYear()} Himale Group. All Rights Reserved. Trusted Partner of Industry Solutions, Logistics &amp; Healthcare.
           </p>
 
           <button

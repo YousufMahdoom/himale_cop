@@ -3,29 +3,19 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { QuoteProvider, useQuote } from "@/context/QuoteContext";
 import CelestialAtmosphere from "./CelestialAtmosphere";
 import Header from "./Header";
 import Footer from "./Footer";
 import QuoteModal from "./QuoteModal";
+import MobileStickyBar from "./MobileStickyBar";
+import DesktopBackToTop from "./DesktopBackToTop";
 
-export default function ClientLayoutWrapper({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function LayoutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
-  const [initialDivision, setInitialDivision] = useState("Power Solutions");
+  const { isOpen, openCount, initialDivision, initialMessage, openQuoteModal, closeQuoteModal } =
+    useQuote();
   const [scrollProgress, setScrollProgress] = useState(0);
-
-  const openQuoteModal = (division = "Power Solutions") => {
-    setInitialDivision(division);
-    setIsQuoteOpen(true);
-  };
-
-  const closeQuoteModal = () => {
-    setIsQuoteOpen(false);
-  };
 
   // Top scroll progress indicator (rAF-throttled)
   useEffect(() => {
@@ -102,25 +92,44 @@ export default function ClientLayoutWrapper({
   }, [pathname]);
 
   return (
+    <div className="site-wrapper">
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
+      <div
+        className="scroll-progress-bar"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
+      <CelestialAtmosphere />
+      <Header onOpenQuoteModal={() => openQuoteModal({ division: "General Inquiry" })} />
+      <main id="main-content" key={pathname} className="main-content-flow page-enter">
+        {children}
+      </main>
+      <Footer />
+      <MobileStickyBar />
+      <DesktopBackToTop />
+      <QuoteModal
+        key={openCount}
+        isOpen={isOpen}
+        onClose={closeQuoteModal}
+        initialDivision={initialDivision}
+        initialMessage={initialMessage}
+      />
+    </div>
+  );
+}
+
+export default function ClientLayoutWrapper({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
     <ThemeProvider>
-      <div className="site-wrapper">
-        <div
-          className="scroll-progress-bar"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-          aria-hidden="true"
-        />
-        <CelestialAtmosphere />
-        <Header onOpenQuoteModal={() => openQuoteModal("General Inquiries")} />
-        <main key={pathname} className="main-content-flow page-enter">
-          {children}
-        </main>
-        <Footer />
-        <QuoteModal
-          isOpen={isQuoteOpen}
-          onClose={closeQuoteModal}
-          initialDivision={initialDivision}
-        />
-      </div>
+      <QuoteProvider>
+        <LayoutShell>{children}</LayoutShell>
+      </QuoteProvider>
     </ThemeProvider>
   );
 }

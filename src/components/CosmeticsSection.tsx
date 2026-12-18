@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { assetPath } from "@/lib/assetPath";
-import { Sparkles, ExternalLink, ArrowRight, CheckCircle2, ShieldCheck, HeartHandshake } from "lucide-react";
+import { Sparkles, ExternalLink, CheckCircle2 } from "lucide-react";
 
 export default function CosmeticsSection() {
   return (
@@ -11,7 +11,6 @@ export default function CosmeticsSection() {
       <div className="container">
         <div className="cosmetics-card-wrapper">
           <div className="cosmetics-grid">
-            {/* Visual Column */}
             <div className="cosmetics-visual-col">
               <div className="cosmetics-image-frame">
                 <Image
@@ -24,12 +23,11 @@ export default function CosmeticsSection() {
                 />
                 <div className="cosmetics-floating-badge">
                   <Sparkles size={16} className="text-amber-400" />
-                  <span>Direct Importers • Wholesale & Retail</span>
+                  <span>Direct Importers • Wholesale &amp; Retail</span>
                 </div>
               </div>
             </div>
 
-            {/* Content Column */}
             <div className="cosmetics-content-col">
               <div className="cosmetics-eyebrow">
                 <Sparkles size={15} />
@@ -37,7 +35,7 @@ export default function CosmeticsSection() {
               </div>
 
               <h2 className="cosmetics-main-title">
-                Himale Cosmetics & Saloon Equipment
+                Himale Cosmetics &amp; Saloon Equipment
               </h2>
 
               <p className="cosmetics-lead">
@@ -50,7 +48,7 @@ export default function CosmeticsSection() {
                 <div className="cos-feature-item">
                   <CheckCircle2 size={18} className="text-emerald-400 shrink-0" />
                   <div>
-                    <strong>Luxury Skincare & Serums</strong>
+                    <strong>Luxury Skincare &amp; Serums</strong>
                     <p>Dermatologically tested facial oils, moisturizers, and organic treatments.</p>
                   </div>
                 </div>
@@ -66,7 +64,7 @@ export default function CosmeticsSection() {
                 <div className="cos-feature-item">
                   <CheckCircle2 size={18} className="text-emerald-400 shrink-0" />
                   <div>
-                    <strong>Hair Care & Electrical Tools</strong>
+                    <strong>Hair Care &amp; Electrical Tools</strong>
                     <p>High-performance dryers, ceramic straighteners, and restorative keratin hair spas.</p>
                   </div>
                 </div>
@@ -80,7 +78,6 @@ export default function CosmeticsSection() {
                 </div>
               </div>
 
-              {/* Big Redirect CTA to himale.lk */}
               <div className="cosmetics-cta-wrapper">
                 <a
                   href="https://himale.lk"
